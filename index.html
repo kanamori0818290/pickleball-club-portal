@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOON RISE TOYAMAPortal ＆ 出欠・会計管理</title>
+    <title>ライジングムーンPortal ＆ 出欠・会計管理</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -69,7 +69,7 @@
 
     <div id="sync-banner" class="bg-slate-900 text-amber-400 text-xs py-1.5 px-4 text-center font-bold flex items-center justify-center gap-2 transition-all border-b border-amber-500/20">
         <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.8)]"></span>
-        <span id="sync-text" class="tracking-wide">MOON RISE TOYAMAPortal リアルタイム同期中 (Firebase)</span>
+        <span id="sync-text" class="tracking-wide">ライジングムーンPortal リアルタイム同期中 (Firebase)</span>
     </div>
 
     <header class="bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white shadow-xl relative overflow-hidden">
@@ -82,7 +82,7 @@
                     <i data-lucide="moon" class="w-3.5 h-3.5"></i> RISING MOON PORTAL
                 </div>
                 <h1 class="text-3xl md:text-4xl font-black tracking-tight flex items-center justify-center sm:justify-start gap-2 drop-shadow-sm">
-                    MOON RISE TOYAMA
+                    ライジングムーン
                 </h1>
                 <p class="text-slate-300 text-sm mt-2 font-medium tracking-wide">練習スケジュール・出欠 ＆ 会計ダッシュボード</p>
             </div>
@@ -92,13 +92,13 @@
                     <p class="text-[10px] text-amber-300 font-bold uppercase tracking-wider mb-1 opacity-90">次回練習日</p>
                     <div id="next-practice-date" class="text-base font-black mt-1 text-white drop-shadow-md whitespace-nowrap">取得中...</div>
                     <div id="next-practice-countdown" class="text-[10px] font-bold mt-2 bg-amber-400/20 text-amber-200 border border-amber-400/30 py-1 px-2.5 rounded-full inline-block shadow-inner whitespace-nowrap">
-                        --:--:--
+                        計算中...
                     </div>
                 </div>
 
-                <!-- 🌬️ ピックルボール用 天気・風速ウィジェット -->
+                <!-- 🌬️ ピックルボール用 天気・風速ウィジェット（富山） -->
                 <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/10 shadow-lg flex-1 sm:min-w-[130px] transform hover:scale-[1.02] transition-transform duration-300 flex flex-col justify-center">
-                    <p class="text-[10px] text-sky-300 font-bold uppercase tracking-wider mb-1 opacity-90">現在の天気・風速</p>
+                    <p class="text-[10px] text-sky-300 font-bold uppercase tracking-wider mb-1 opacity-90">富山の天気・風速</p>
                     <div id="weather-widget" class="flex flex-col items-center justify-center mt-0.5">
                         <i data-lucide="loader" class="w-5 h-5 text-white/50 animate-spin my-2"></i>
                     </div>
@@ -197,18 +197,21 @@
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-slate-500 mb-2 uppercase tracking-wide">3. 参加状況</label>
+                                <label class="block text-sm font-bold text-slate-500 mb-2 uppercase tracking-wide flex items-center justify-between">
+                                    <span>3. 参加状況 <span class="text-rose-500">*必須</span></span>
+                                    <span id="att-status-hint" class="text-[11px] text-rose-500 font-bold">選択してください</span>
+                                </label>
                                 <div class="grid grid-cols-4 gap-2 sm:gap-3">
-                                    <button type="button" onclick="setFormStatus('出席')" id="status-btn-出席" class="py-3.5 rounded-xl border border-slate-200 text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-50 flex flex-col items-center gap-1">
+                                    <button type="button" onclick="setFormStatus('出席')" id="status-btn-出席" class="py-3.5 rounded-xl border-2 border-slate-200 text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-50 flex flex-col items-center gap-1">
                                         <span class="text-xl">🟢</span><span>出席</span>
                                     </button>
-                                    <button type="button" onclick="setFormStatus('未定')" id="status-btn-未定" class="py-3.5 rounded-xl border border-slate-200 text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-50 flex flex-col items-center gap-1">
+                                    <button type="button" onclick="setFormStatus('未定')" id="status-btn-未定" class="py-3.5 rounded-xl border-2 border-slate-200 text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-50 flex flex-col items-center gap-1">
                                         <span class="text-xl">🟡</span><span>未定</span>
                                     </button>
-                                    <button type="button" onclick="setFormStatus('欠席')" id="status-btn-欠席" class="py-3.5 rounded-xl border border-slate-200 text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-50 flex flex-col items-center gap-1">
+                                    <button type="button" onclick="setFormStatus('欠席')" id="status-btn-欠席" class="py-3.5 rounded-xl border-2 border-slate-200 text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-50 flex flex-col items-center gap-1">
                                         <span class="text-xl">🔴</span><span>欠席</span>
                                     </button>
-                                    <button type="button" onclick="setFormStatus('削除')" id="status-btn-削除" class="py-3.5 rounded-xl border border-slate-200 text-[11px] sm:text-xs font-bold transition-all bg-slate-50 text-slate-400 hover:bg-slate-100 flex flex-col items-center gap-1">
+                                    <button type="button" onclick="setFormStatus('削除')" id="status-btn-削除" class="py-3.5 rounded-xl border-2 border-slate-200 text-[11px] sm:text-xs font-bold transition-all bg-slate-50 text-slate-400 hover:bg-slate-100 flex flex-col items-center gap-1">
                                         <span class="text-xl opacity-50">✖</span><span class="whitespace-nowrap">回答取消</span>
                                     </button>
                                 </div>
@@ -228,15 +231,16 @@
                                 </div>
 
                                 <input type="text" id="att-comment" placeholder="連絡事項 (任意)" class="w-full px-4 py-3.5 rounded-xl border border-slate-200 text-base focus:ring-2 focus:ring-amber-500 focus:outline-none transition-shadow bg-slate-50 focus:bg-white font-medium">
-                                <div class="flex items-center gap-2 px-1">
-                                    <input type="checkbox" id="att-is-proxy" class="w-5 h-5 text-amber-500 rounded cursor-pointer border-slate-300">
-                                    <label for="att-is-proxy" class="text-sm font-bold text-slate-600 cursor-pointer">
-                                        代理で入力する（ご家族の分など）
+                                
+                                <div class="flex items-center gap-2 px-2 py-2 rounded-xl bg-slate-50 border border-slate-100 mt-1">
+                                    <input type="checkbox" id="att-is-proxy" class="w-4 h-4 text-amber-500 rounded cursor-pointer border-slate-300">
+                                    <label for="att-is-proxy" class="text-xs font-bold text-slate-500 cursor-pointer select-none">
+                                        代理で入力する（ご家族や他の方の分を代わりに入力する場合のみチェック）
                                     </label>
                                 </div>
                             </div>
 
-                            <button onclick="submitAttendance()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl transition-colors text-base flex items-center justify-center gap-2 shadow-lg mt-4 group">
+                            <button type="button" onclick="submitAttendance()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl transition-colors text-base flex items-center justify-center gap-2 shadow-lg mt-4 group">
                                 <i data-lucide="send" class="w-5 h-5 text-amber-400 group-hover:translate-x-1 transition-transform"></i>
                                 <span>この内容で登録する</span>
                             </button>
@@ -245,7 +249,6 @@
                 </div>
 
                 <div class="lg:col-span-7 space-y-8">
-                    
                     <!-- 📊 曜日別参加人数グラフ -->
                     <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200">
                         <h3 class="font-extrabold text-lg text-slate-800 mb-4 flex items-center gap-2">
@@ -533,7 +536,6 @@
                         </div>
                         
                         <div class="lg:col-span-5 flex flex-col gap-4">
-                            
                             <!-- 🏦 未送金の収入一括処理アラート -->
                             <div id="undeposited-alert-container" class="hidden bg-blue-50 border border-blue-200 p-4 rounded-2xl shadow-sm space-y-3">
                                 <div class="flex justify-between items-center">
@@ -631,6 +633,7 @@
                                         <option value="A">プログラムA (総合基礎 ＆ フットワーク)</option>
                                         <option value="B">プログラムB (ネット際制圧 ＆ 反射神経)</option>
                                         <option value="C">プログラムC (3rdショット ＆ 前進強化)</option>
+                                        <option value="D">プログラムD (3面テーマ別ローテーション)</option>
                                         <option value="RANDOM">🎲 おまかせ自動生成 (日替わり)</option>
                                         <option value="BLANK">📝 オリジナル (自由に手入力する)</option>
                                     </select>
@@ -809,6 +812,35 @@
 
     </main>
 
+    <!-- 💬 LINE共有メッセージ編集モーダル（事前修正用） -->
+    <div id="line-share-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden animate-fade-in">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden transform scale-100 transition-all border border-white/20 flex flex-col max-h-[90vh]">
+            <div class="bg-emerald-50 px-6 py-4 flex justify-between items-center border-b border-emerald-100 shrink-0">
+                <h3 class="text-lg font-black text-emerald-900 flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-[#06C755]"></i> LINE共有メッセージの確認・編集
+                </h3>
+                <button onclick="closeLineShareModal()" class="p-2 bg-white hover:bg-slate-100 rounded-full transition-colors text-slate-400 shadow-sm border border-slate-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 overflow-y-auto custom-scroll flex-1 min-h-0">
+                <p class="text-xs text-slate-500 font-medium leading-relaxed">
+                    送信前に開始時刻やコメントを自由に修正できます。修正が終わったら「LINEで送る」か「コピー」を押してください。
+                </p>
+                <textarea id="line-share-textarea" rows="9" class="w-full p-4 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#06C755] leading-relaxed font-medium"></textarea>
+                
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button type="button" onclick="copyLineShareText()" class="flex-1 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-colors text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="copy" class="w-4 h-4"></i> テキストをコピー
+                    </button>
+                    <button type="button" onclick="sendEditedLineMessage()" class="flex-1 py-3.5 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold rounded-xl transition-colors text-sm shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> LINEで送る
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 📊 レポート生成モーダル -->
     <div id="report-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden animate-fade-in">
         <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden transform scale-100 transition-all border border-white/20 flex flex-col max-h-[90vh]">
@@ -878,7 +910,7 @@
                     <p id="modal-time" class="text-sm text-slate-500 font-medium flex items-center gap-1.5 mt-0.5"></p>
                 </div>
                 <div class="flex gap-2">
-                    <button id="btn-line-share" onclick="shareToLine()" class="p-2 bg-[#06C755] hover:bg-[#05b34c] rounded-full transition-colors text-white shadow-sm border border-transparent flex items-center justify-center" title="LINEで出欠状況を共有">
+                    <button id="btn-line-share" onclick="openLineShareModal()" class="p-2 bg-[#06C755] hover:bg-[#05b34c] rounded-full transition-colors text-white shadow-sm border border-transparent flex items-center justify-center" title="LINE共有メッセージを作成・編集">
                         <i data-lucide="message-circle" class="w-5 h-5"></i>
                     </button>
                     <button onclick="closeModal()" class="p-2 bg-white hover:bg-slate-100 rounded-full transition-colors text-slate-400 shadow-sm border border-slate-200">
@@ -921,9 +953,12 @@
                     </div>
                 </div>
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
-                    <h4 class="text-xs font-bold text-slate-600 flex items-center gap-1.5">
-                        <i data-lucide="edit-3" class="w-4 h-4 text-amber-500"></i> その場で出欠回答
-                    </h4>
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold text-slate-600 flex items-center gap-1.5">
+                            <i data-lucide="edit-3" class="w-4 h-4 text-amber-500"></i> その場で出欠回答
+                        </h4>
+                        <span id="modal-status-hint" class="text-[10px] text-rose-500 font-bold">参加状況を選択してください</span>
+                    </div>
                     <div class="grid grid-cols-1 gap-3">
                         <div class="relative">
                             <select id="modal-att-name-select" onchange="toggleAttNameInput(this.value, 'modal')" class="w-full px-4 py-3.5 rounded-xl border border-slate-200 text-base bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none appearance-none cursor-pointer font-medium">
@@ -934,10 +969,10 @@
                         <input type="text" id="modal-att-name-input" placeholder="ゲスト・ビジター名を入力" class="w-full px-4 py-3.5 rounded-xl border border-slate-200 text-base focus:ring-2 focus:ring-amber-500 bg-white hidden font-medium">
                         
                         <div class="flex gap-2">
-                            <button type="button" onclick="setModalFormStatus('出席')" id="modal-status-出席" class="flex-1 py-3 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-600 transition-colors">🟢</button>
-                            <button type="button" onclick="setModalFormStatus('未定')" id="modal-status-未定" class="flex-1 py-3 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-600 transition-colors">🟡</button>
-                            <button type="button" onclick="setModalFormStatus('欠席')" id="modal-status-欠席" class="flex-1 py-3 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-600 transition-colors">🔴</button>
-                            <button type="button" onclick="setModalFormStatus('削除')" id="modal-status-削除" class="flex-none px-3 py-3 rounded-xl text-[10px] font-bold bg-slate-50 border border-slate-200 text-slate-400 transition-colors hover:bg-slate-100" title="回答を取り消す">✖</button>
+                            <button type="button" onclick="setModalFormStatus('出席')" id="modal-status-出席" class="flex-1 py-3 rounded-xl text-sm font-bold bg-white border-2 border-slate-200 text-slate-600 transition-colors">🟢 出席</button>
+                            <button type="button" onclick="setModalFormStatus('未定')" id="modal-status-未定" class="flex-1 py-3 rounded-xl text-sm font-bold bg-white border-2 border-slate-200 text-slate-600 transition-colors">🟡 未定</button>
+                            <button type="button" onclick="setModalFormStatus('欠席')" id="modal-status-欠席" class="flex-1 py-3 rounded-xl text-sm font-bold bg-white border-2 border-slate-200 text-slate-600 transition-colors">🔴 欠席</button>
+                            <button type="button" onclick="setModalFormStatus('削除')" id="modal-status-削除" class="flex-none px-3 py-3 rounded-xl text-[10px] font-bold bg-slate-50 border-2 border-slate-200 text-slate-400 transition-colors hover:bg-slate-100" title="回答を取り消す">✖</button>
                         </div>
                     </div>
                     <div class="flex flex-col gap-3 mt-1">
@@ -954,11 +989,12 @@
                         </div>
 
                         <input type="text" id="modal-att-comment" placeholder="連絡事項 (任意)" class="w-full px-4 py-3.5 rounded-xl border border-slate-200 text-base focus:ring-2 focus:ring-amber-500 bg-white">
-                        <div class="flex items-center gap-2 px-1">
-                            <input type="checkbox" id="modal-att-is-proxy" class="w-5 h-5 text-amber-500 rounded cursor-pointer border-slate-300">
-                            <label for="modal-att-is-proxy" class="text-sm font-bold text-slate-600 cursor-pointer">代理で入力する</label>
+                        
+                        <div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-white border border-slate-100">
+                            <input type="checkbox" id="modal-att-is-proxy" class="w-4 h-4 text-amber-500 rounded cursor-pointer border-slate-300">
+                            <label for="modal-att-is-proxy" class="text-xs font-bold text-slate-500 cursor-pointer select-none">代理で入力する（他の方の分を代わりに入力）</label>
                         </div>
-                        <button type="button" onclick="submitModalAttendance()" class="w-full bg-slate-900 text-white font-bold text-sm py-3.5 rounded-xl shadow-md transition-transform hover:scale-105 active:scale-95">出欠を登録する</button>
+                        <button type="button" onclick="submitModalAttendance()" class="w-full bg-slate-900 text-white font-bold text-sm py-3.5 rounded-xl shadow-md transition-transform hover:scale-[1.02] active:scale-95">出欠を登録する</button>
                     </div>
                 </div>
                 <div class="space-y-3">
@@ -1030,7 +1066,7 @@
     </div>
 
     <!-- UI共通トースト表示 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-bold px-6 py-3.5 rounded-full shadow-xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-2 border border-slate-700">
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] bg-slate-900 text-white text-sm font-bold px-6 py-3.5 rounded-full shadow-xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-2 border border-slate-700">
         <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
         <span id="toast-message">メッセージ</span>
     </div>
@@ -1107,6 +1143,14 @@
                     { name: '⏱️ 4. ロブ ＆ スマッシュ（10分）', desc: 'ロブを追う時は後ろ歩きせず、体を横に向けて（クロスステップ等で）素早く下がります。' },
                     { name: '⏱️ 5. 実戦: 3rdまで確定ラリー（10分）', desc: '「いかに早くキッチンに付くか」「いかに3rdを沈めて前進するか」の基本戦術を徹底します。' }
                 ]
+            },
+            'D': {
+                title: 'プログラムD (3面テーマ別ローテーション)',
+                items: [
+                    { name: '🏃 ウォーミングアップ（19:00〜19:15）', desc: 'ショートラリー、ボレーボレーなど各自で体を温めます。コミュニケーションを取りながら！' },
+                    { name: '🔄 3面ローテーション（19:15〜20:00）', desc: '約15分ごとに時計回りでコートを移動し、全員が3つのテーマを経験します。\n\n【Aコート】ボレーストローク（ストローク側が前後移動）\n【Bコート】ディンクスタートのゲーム形式\n【Cコート】ボレーのチャンスボールをしのぐ（ブロック）練習' },
+                    { name: '⚔️ ゲーム練習（20:00〜21:00）', desc: '20時からは全員でゲーム形式へ！待ち時間がある場合は、空きスペースで「サーブ＆リターン」などの個別練習を実施してください。' }
+                ]
             }
         };
 
@@ -1147,12 +1191,15 @@
 
         let attendanceDayChartInstance = null; 
         let trendChartInstance = null;
+        let countdownTimer = null;
 
         const todayDateObj = new Date();
         let currentYear = todayDateObj.getFullYear();
         let currentMonth = todayDateObj.getMonth(); 
-        let selectedStatus = '出席'; 
-        let selectedModalStatus = '出席'; 
+        
+        // ★ 修正①：初期状態を「未選択（''）」にし、ボタンを押さずに誤登録できないようにする
+        let selectedStatus = ''; 
+        let selectedModalStatus = ''; 
         let currentOpenScheduleId = null; 
 
         // Global functions
@@ -1191,7 +1238,12 @@
         window.closeGoalEditModal = closeGoalEditModal;
         window.saveGoalSettings = saveGoalSettings;
         
-        window.shareToLine = shareToLine; 
+        // ★ 修正②：LINE共有モーダル関連関数
+        window.openLineShareModal = openLineShareModal;
+        window.closeLineShareModal = closeLineShareModal;
+        window.copyLineShareText = copyLineShareText;
+        window.sendEditedLineMessage = sendEditedLineMessage;
+
         window.toggleFeeStatus = toggleFeeStatus; 
         window.renderFeeChecklist = renderFeeChecklist; 
         window.generateReport = generateReport;
@@ -1379,7 +1431,7 @@
                 refreshAllUI();
                 renderFeeChecklist(); 
                 renderAttendanceRanking();
-                if (currentOpenScheduleId) showDetailModal(currentOpenScheduleId);
+                if (currentOpenScheduleId) showDetailModal(currentOpenScheduleId, true);
             }, (err) => console.error(err));
 
             onSnapshot(newsRef, (snapshot) => {
@@ -1435,7 +1487,8 @@
                 myKaitekiReservations = [];
                 snapshot.forEach(doc => {
                     const data = doc.data();
-                    if (data.status !== 'cancelled' && data.name && data.name.includes('金森')) {
+                    const isCancelled = data.status === 'cancelled' || data.status === 'canceled' || data.status === 'キャンセル' || data.isCancelled === true;
+                    if (!isCancelled && data.name && data.name.includes('金森')) {
                         myKaitekiReservations.push({ id: doc.id, ...data });
                     }
                 });
@@ -1565,7 +1618,6 @@
                 titleInput.value = menuData.title || '';
                 
                 let itemsToDisplay = [];
-                // 新しい形式（直接編集したもの）か、古い形式（A, Bなどプログラム名だけ登録されているもの）かを判定
                 if (menuData.items && Array.isArray(menuData.items)) {
                     itemsToDisplay = menuData.items;
                 } else if (menuData.program && practicePrograms[menuData.program]) {
@@ -1573,7 +1625,6 @@
                     if (!titleInput.value) titleInput.value = practicePrograms[menuData.program].title;
                 }
 
-                // 編集しやすいように、あらかじめ付いている番号の絵文字などは削除してテキストボックスへ入れる
                 contentInput.value = itemsToDisplay.map(i => {
                     const name = i.name.replace(/⏱️ \d+\. /g, '');
                     return `${name}\n${i.desc}`;
@@ -1619,7 +1670,7 @@
             } else if (practicePrograms[prog]) {
                 titleInput.value = practicePrograms[prog].title;
                 contentInput.value = practicePrograms[prog].items.map(i => {
-                    const name = i.name.replace(/⏱️ \d+\. /g, ''); // 番号を消してプレビュー
+                    const name = i.name.replace(/⏱️ \d+\. /g, '');
                     return `${name}\n${i.desc}`;
                 }).join('\n\n');
             }
@@ -1643,14 +1694,13 @@
             
             if(!title || !contentStr) return showToast("タイトルと内容を入力してください");
 
-            // 空行で区切って、配列データに変換する
             const blocks = contentStr.split(/\n\s*\n/);
             const items = blocks.map(block => {
                 const lines = block.split('\n');
                 const name = lines[0].trim();
                 const desc = lines.slice(1).join('\n').trim();
                 return { name, desc };
-            }).filter(i => i.name); // 空ブロックを弾く
+            }).filter(i => i.name);
 
             await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'practice_menus', date), {
                 program: 'Custom',
@@ -1827,7 +1877,7 @@
         }
 
         async function settleAdvance(id) {
-            if(!(await customConfirm("この立て替えを精算済みにしますか？\n(※チームのお金から返金したことになります)"))) return;
+            if(!(await customConfirm("この立て替えを精算済みにしますか？\n(※チームのPayPay銀行から返金したことになります)"))) return;
             try {
                 await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'finance', id), { 
                     isSettled: true,
@@ -1937,7 +1987,7 @@
             
             const netTotal = currentCash + bankBalance - unsettledTotal;
 
-            let reportText = `【MOON RISE TOYAMA 収支レポート】\n`;
+            let reportText = `【ライジングムーン 収支レポート】\n`;
             const d = new Date();
             reportText += `作成日: ${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日\n`;
             reportText += `──────────────\n`;
@@ -1982,7 +2032,7 @@
         function copyReportText() {
             const copyText = document.getElementById('report-textarea');
             copyText.select(); copyText.setSelectionRange(0, 99999);
-            document.execCommand("copy");
+            navigator.clipboard.writeText(copyText.value).catch(() => document.execCommand("copy"));
             showToast("レポートテキストをコピーしました！");
             closeReportModal();
         }
@@ -2137,7 +2187,7 @@
                 return;
             }
 
-            allFinance.forEach((f, idx) => {
+            allFinance.forEach((f) => {
                 const d = new Date(f.date);
                 const div = document.createElement('div');
                 div.className = "relative flex items-center justify-between py-4 group transition-colors hover:bg-slate-50 rounded-xl px-2 sm:px-4";
@@ -2457,7 +2507,6 @@
                 const menuData = allPracticeMenus[dateString];
                 const menuProg = menuData ? (menuData.program === 'Custom' ? '🎲' : menuData.program) : null;
 
-                // 📱 モバイル用バッジ
                 if (!isOtherLocation && isGymClosed) {
                     const mBadge = document.createElement('span');
                     mBadge.className = 'text-[10px] sm:hidden leading-none ml-0.5';
@@ -2482,7 +2531,6 @@
 
                 dayCell.appendChild(headerDiv);
 
-                // 💻 PC用バッジを追加
                 const badgesHtml = [];
                 if (!isOtherLocation && isGymClosed) {
                     badgesHtml.push(`<div class="hidden sm:block bg-slate-700 text-white text-[9px] font-black rounded-sm px-0.5 py-0.5 text-center shadow-sm w-full truncate tracking-tighter" title="休館日">❌ 休館</div>`);
@@ -2577,23 +2625,48 @@
         function updateNextPracticeWidget() {
             const combined = mergeSchedules();
             const now = new Date();
-            const future = combined.filter(s => new Date(s.date + ' ' + (s.time ? s.time.split('~')[0].trim() : '00:00')) > now);
+            const future = combined.filter(s => {
+                const startTime = s.time ? s.time.split('~')[0].trim() : '00:00';
+                return new Date(`${s.date}T${startTime}:00`) > now;
+            });
             const dateWidget = document.getElementById('next-practice-date');
+            const countdownWidget = document.getElementById('next-practice-countdown');
             
+            if (countdownTimer) clearInterval(countdownTimer);
+
             if (future.length === 0) {
                 if(dateWidget) dateWidget.innerText = "未設定";
+                if(countdownWidget) countdownWidget.innerText = "予定なし";
                 return;
             }
             const next = future[0];
-            const nextD = new Date(next.date);
-            const dayWeek = ['日','月','火','水','木','金','土'][nextD.getDay()];
-            if(dateWidget) dateWidget.innerText = `${nextD.getMonth() + 1}/${nextD.getDate()}(${dayWeek}) ${next.time ? next.time.split('~')[0] : ''}`;
+            const startTime = next.time ? next.time.split('~')[0].trim() : '19:00';
+            const targetDate = new Date(`${next.date}T${startTime}:00`);
+            const dayWeek = ['日','月','火','水','木','金','土'][targetDate.getDay()];
+            if(dateWidget) dateWidget.innerText = `${targetDate.getMonth() + 1}/${targetDate.getDate()}(${dayWeek}) ${startTime}`;
+
+            const updateCountdown = () => {
+                const diff = targetDate - new Date();
+                if (diff <= 0) {
+                    if(countdownWidget) countdownWidget.innerText = "開催中！🔥";
+                    clearInterval(countdownTimer);
+                    return;
+                }
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                if(countdownWidget) {
+                    countdownWidget.innerText = days > 0 ? `あと ${days}日 ${hours}時間` : `あと ${hours}時間 ${mins}分`;
+                }
+            };
+            updateCountdown();
+            countdownTimer = setInterval(updateCountdown, 60000);
         }
 
         // ==========================================
-        // 💬 LINE連携 
+        // 💬 LINE連携（事前編集モーダル付き）
         // ==========================================
-        function shareToLine() {
+        function openLineShareModal() {
             if (!currentOpenScheduleId) return;
             const combined = mergeSchedules();
             const schedule = combined.find(s => s.id === currentOpenScheduleId);
@@ -2607,11 +2680,41 @@
             const attsCount = sAtts.filter(a => a.status === '出席').length;
             const maybesCount = sAtts.filter(a => a.status === '未定').length;
 
+            // 練習メニューが設定されていれば文面にも添える
+            let menuLine = '';
+            const menuData = allPracticeMenus[schedule.date];
+            if (menuData) {
+                const mTitle = menuData.title || (practicePrograms[menuData.program] ? practicePrograms[menuData.program].title : '');
+                if (mTitle) menuLine = `\n📋 練習メニュー: ${mTitle}`;
+            }
+
             const portalUrl = window.location.href; 
-            const message = `お疲れ様です！\n${dateStr} ${schedule.time || ''} の練習ですが、\n現在【出席: ${attsCount}名 / 未定: ${maybesCount}名】です💪✨\n\nまだ出欠を入力していない方は、こちらのサイトから登録をお願いします👇\n${portalUrl}`;
+            const message = `お疲れ様です！\n${dateStr} ${schedule.time || ''}（${schedule.location || 'ケミカル体育館'}）の練習ですが、\n現在【出席: ${attsCount}名 / 未定: ${maybesCount}名】です💪✨${menuLine}\n\nまだ出欠を入力していない方は、こちらのサイトから登録をお願いします👇\n${portalUrl}`;
             
-            const encodedMessage = encodeURIComponent(message);
-            window.open(`line://msg/text/${encodedMessage}`, '_blank');
+            document.getElementById('line-share-textarea').value = message;
+            document.getElementById('line-share-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeLineShareModal() {
+            document.getElementById('line-share-modal').classList.add('hidden');
+        }
+
+        function copyLineShareText() {
+            const textarea = document.getElementById('line-share-textarea');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(textarea.value).catch(() => document.execCommand("copy"));
+            showToast("LINE用メッセージをコピーしました！");
+            closeLineShareModal();
+        }
+
+        function sendEditedLineMessage() {
+            const text = document.getElementById('line-share-textarea').value;
+            if (!text.trim()) return showToast("メッセージが空です");
+            const encodedMessage = encodeURIComponent(text);
+            window.open(`https://line.me/R/share?text=${encodedMessage}`, '_blank');
+            closeLineShareModal();
         }
 
         // ==========================================
@@ -2656,6 +2759,12 @@
 
         function setFormStatus(status) {
             selectedStatus = status;
+            const hint = document.getElementById('att-status-hint');
+            if (hint) {
+                if (status) hint.classList.add('hidden');
+                else hint.classList.remove('hidden');
+            }
+
             ['出席', '未定', '欠席', '削除'].forEach(s => {
                 const btn = document.getElementById(`status-btn-${s}`);
                 if (!btn) return;
@@ -2665,8 +2774,8 @@
                     if (s === '欠席') btn.className = "py-3.5 rounded-xl border-2 border-rose-500 text-sm font-bold bg-rose-50 text-rose-800 flex flex-col items-center gap-1 shadow-sm transform scale-[1.02] transition-all";
                     if (s === '削除') btn.className = "py-3.5 rounded-xl border-2 border-slate-400 text-[11px] sm:text-xs font-bold bg-slate-100 text-slate-700 flex flex-col items-center gap-1 shadow-sm transform scale-[1.02] transition-all";
                 } else {
-                    if (s === '削除') btn.className = "py-3.5 rounded-xl border-2 border-transparent border-slate-200 text-[11px] sm:text-xs font-bold bg-slate-50 text-slate-400 flex flex-col items-center gap-1 hover:bg-slate-100 transition-all";
-                    else btn.className = "py-3.5 rounded-xl border-2 border-transparent border-slate-200 text-sm font-bold bg-white text-slate-500 flex flex-col items-center gap-1 hover:bg-slate-50 transition-all";
+                    if (s === '削除') btn.className = "py-3.5 rounded-xl border-2 border-slate-200 text-[11px] sm:text-xs font-bold bg-slate-50 text-slate-400 flex flex-col items-center gap-1 hover:bg-slate-100 transition-all";
+                    else btn.className = "py-3.5 rounded-xl border-2 border-slate-200 text-sm font-bold bg-white text-slate-500 flex flex-col items-center gap-1 hover:bg-slate-50 transition-all";
                 }
             });
 
@@ -2679,17 +2788,23 @@
 
         function setModalFormStatus(status) {
             selectedModalStatus = status;
+            const hint = document.getElementById('modal-status-hint');
+            if (hint) {
+                if (status) hint.classList.add('hidden');
+                else hint.classList.remove('hidden');
+            }
+
             ['出席', '未定', '欠席', '削除'].forEach(s => {
                 const btn = document.getElementById(`modal-status-${s}`);
                 if (!btn) return;
                 if (s === status) {
-                    if (s === '出席') btn.className = "flex-1 py-3 rounded-xl text-sm font-bold bg-emerald-500 text-white shadow-sm transition-colors border border-emerald-600";
-                    if (s === '未定') btn.className = "flex-1 py-3 rounded-xl text-sm font-bold bg-amber-500 text-white shadow-sm transition-colors border border-amber-600";
-                    if (s === '欠席') btn.className = "flex-1 py-3 rounded-xl text-sm font-bold bg-rose-500 text-white shadow-sm transition-colors border border-rose-600";
-                    if (s === '削除') btn.className = "flex-none px-3 py-3 rounded-xl text-[10px] font-bold bg-slate-500 text-white shadow-sm transition-colors border border-slate-600";
+                    if (s === '出席') btn.className = "flex-1 py-3 rounded-xl text-sm font-bold bg-emerald-500 text-white shadow-sm transition-colors border-2 border-emerald-600";
+                    if (s === '未定') btn.className = "flex-1 py-3 rounded-xl text-sm font-bold bg-amber-500 text-white shadow-sm transition-colors border-2 border-amber-600";
+                    if (s === '欠席') btn.className = "flex-1 py-3 rounded-xl text-sm font-bold bg-rose-500 text-white shadow-sm transition-colors border-2 border-rose-600";
+                    if (s === '削除') btn.className = "flex-none px-3 py-3 rounded-xl text-[10px] font-bold bg-slate-500 text-white shadow-sm transition-colors border-2 border-slate-600";
                 } else {
-                    if (s === '削除') btn.className = "flex-none px-3 py-3 rounded-xl text-[10px] font-bold bg-slate-50 border border-slate-200 text-slate-400 transition-colors hover:bg-slate-100";
-                    else btn.className = "flex-1 py-3 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-400 hover:bg-slate-50 transition-colors";
+                    if (s === '削除') btn.className = "flex-none px-3 py-3 rounded-xl text-[10px] font-bold bg-slate-50 border-2 border-slate-200 text-slate-400 transition-colors hover:bg-slate-100";
+                    else btn.className = "flex-1 py-3 rounded-xl text-sm font-bold bg-white border-2 border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors";
                 }
             });
 
@@ -2714,7 +2829,7 @@
             if (!select) return;
             select.innerHTML = '';
             const combined = mergeSchedules();
-            const upcoming = combined.filter(s => s.date >= '2026-06-01');
+            const upcoming = combined.filter(s => s.date >= getTodayString());
             upcoming.forEach(s => {
                 const d = new Date(s.date);
                 const dayWeek = ['日','月','火','水','木','金','土'][d.getDay()];
@@ -2732,12 +2847,15 @@
 
             const schedId = document.getElementById('att-schedule-id').value;
             const comment = document.getElementById('att-comment').value.trim();
-            const isProxy = document.getElementById('att-is-proxy') ? document.getElementById('att-is-proxy').checked : false;
+            const isProxyEl = document.getElementById('att-is-proxy');
+            const isProxy = isProxyEl ? isProxyEl.checked : false;
+
+            if (!name || !schedId) return showToast("お名前と日程を選択・入力してください");
+            // ★ 修正①：参加状況ボタンを押していない場合は登録をブロック！
+            if (!selectedStatus) return showToast("参加状況（出席・未定・欠席）を選択してください");
 
             const timeMemoInput = document.getElementById('att-time-memo');
             const timeMemo = (selectedStatus === '出席' && timeMemoInput) ? timeMemoInput.value.trim() : '';
-
-            if (!name || !schedId) return showToast("お名前と日程を選択・入力してください");
 
             const responseId = `${name}_${schedId}`.replace(/\s+/g, '');
             
@@ -2754,7 +2872,8 @@
                 
                 document.getElementById('att-comment').value = '';
                 if(timeMemoInput) timeMemoInput.value = '';
-                if(document.getElementById('att-is-proxy')) document.getElementById('att-is-proxy').checked = false;
+                if(isProxyEl) isProxyEl.checked = false;
+                setFormStatus(''); // 登録後に状態をリセット
             } catch (err) {
                 showToast("登録に失敗しました。");
             }
@@ -2766,12 +2885,15 @@
             const name = selectVal === 'other' ? inputVal : selectVal;
 
             const comment = document.getElementById('modal-att-comment').value.trim();
-            const isProxy = document.getElementById('modal-att-is-proxy') ? document.getElementById('modal-att-is-proxy').checked : false;
+            const isProxyEl = document.getElementById('modal-att-is-proxy');
+            const isProxy = isProxyEl ? isProxyEl.checked : false;
+
+            if (!name) return showToast("お名前を選択・入力してください");
+            // ★ 修正①：参加状況ボタンを押していない場合は登録をブロック！
+            if (!selectedModalStatus) return showToast("参加状況（出席・未定・欠席）を選択してください");
 
             const timeMemoInput = document.getElementById('modal-att-time-memo');
             const timeMemo = (selectedModalStatus === '出席' && timeMemoInput) ? timeMemoInput.value.trim() : '';
-
-            if (!name) return showToast("お名前を選択・入力してください");
             
             const responseId = `${name}_${currentOpenScheduleId}`.replace(/\s+/g, '');
             
@@ -2788,9 +2910,10 @@
                 
                 document.getElementById('modal-att-comment').value = '';
                 if(timeMemoInput) timeMemoInput.value = '';
-                if(document.getElementById('modal-att-is-proxy')) document.getElementById('modal-att-is-proxy').checked = false;
+                if(isProxyEl) isProxyEl.checked = false;
+                setModalFormStatus(''); // 登録後に状態をリセット
                 
-                if (currentOpenScheduleId) showDetailModal(currentOpenScheduleId);
+                if (currentOpenScheduleId) showDetailModal(currentOpenScheduleId, true);
             } catch (err) {
                 showToast("登録に失敗しました。");
             }
@@ -2958,7 +3081,7 @@
             const combined = mergeSchedules();
             const memberNames = allMembers.map(m => m.name);
 
-            combined.filter(s => s.date >= '2026-06-01').forEach(s => {
+            combined.filter(s => s.date >= getTodayString()).forEach(s => {
                 const sAtts = allAttendance.filter(a => a.scheduleId === s.id);
                 if(sAtts.length === 0) return;
 
@@ -3025,13 +3148,21 @@
                 `;
                 list.appendChild(div);
             });
+            lucide.createIcons();
         }
 
-        function showDetailModal(id) {
+        function showDetailModal(id, keepFormState = false) {
             currentOpenScheduleId = id;
             const combined = mergeSchedules();
             const schedule = combined.find(s => s.id === id);
             if (!schedule) return;
+
+            // ★ 修正①：新しくモーダルを開いたときは参加状況と代理チェックを確実にリセットする
+            if (!keepFormState) {
+                setModalFormStatus('');
+                const modalProxyEl = document.getElementById('modal-att-is-proxy');
+                if (modalProxyEl) modalProxyEl.checked = false;
+            }
 
             const d = new Date(schedule.date);
             const dayWeek = ['日','月','火','水','木','金','土'][d.getDay()];
@@ -3053,7 +3184,6 @@
             }
             document.getElementById('modal-location').innerHTML = locationHtml;
 
-            // 📋 練習メニューの表示制御 (ワンポイントアドバイス付き)
             const menuData = allPracticeMenus[schedule.date];
             const menuContainer = document.getElementById('modal-practice-menu-container');
             const detailsDiv = document.getElementById('modal-practice-menu-details');
@@ -3076,14 +3206,13 @@
                     
                     listUl.innerHTML = mItems.map((i, idx) => {
                         let dName = i.name;
-                        // カスタム編集で名前から絵文字が消えている場合は、見やすく復元する
-                        if (!dName.includes('⏱️')) {
+                        if (!dName.includes('⏱️') && !dName.includes('🏃') && !dName.includes('🔄') && !dName.includes('⚔️')) {
                             dName = `⏱️ ${idx + 1}. ${dName}`;
                         }
                         return `
                         <li class="mb-2.5 last:mb-0">
                             <div class="font-bold text-fuchsia-900">${dName}</div>
-                            <div class="text-[10.5px] text-fuchsia-800/90 mt-0.5 leading-relaxed pl-2.5 border-l-[3px] border-fuchsia-300 bg-white/60 py-1 rounded-r-sm shadow-sm">${i.desc}</div>
+                            <div class="text-[10.5px] text-fuchsia-800/90 mt-0.5 leading-relaxed pl-2.5 border-l-[3px] border-fuchsia-300 bg-white/60 py-1 rounded-r-sm shadow-sm whitespace-pre-wrap">${i.desc}</div>
                         </li>
                     `}).join('');
                     
@@ -3146,6 +3275,7 @@
 
         function closeModal() {
             document.getElementById('detail-modal').classList.add('hidden');
+            currentOpenScheduleId = null;
         }
 
         // ==========================================
@@ -3257,7 +3387,7 @@
                         <span class="font-bold text-slate-400 mr-2">${d.getMonth() + 1}/${d.getDate()}</span>
                         <span class="font-bold text-slate-700">${t.title}</span>
                     </div>
-                    <button onclick="deleteTournament('${t.id}')" class="text-rose-500 hover:text-rose-700 font-bold opacity-0 group-hover:opacity-100 transition-opacity px-2">削除</button>
+                    <button onclick="deleteTournament('${t.id}')" class="text-rose-500 hover:text-rose-700 font-bold opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity px-2">削除</button>
                 `;
                 container.appendChild(item);
             });
@@ -3436,17 +3566,16 @@
             });
         }
 
-        // 🌬️ オープンデータAPI(無料/登録不要)から天気と風速を取得
+        // 🌬️ オープンデータAPI(無料/登録不要)から富山の天気と風速を取得
         async function fetchWeather() {
             try {
-                // 東京の緯度経度 (必要に応じて変更可能)
-                const lat = 35.74;
-                const lon = 139.85;
+                // 富山市の緯度経度
+                const lat = 36.6959;
+                const lon = 137.2137;
                 const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&windspeed_unit=ms`);
                 const data = await res.json();
                 const cw = data.current_weather;
                 
-                // 天気コードをアイコンに変換
                 const wCode = cw.weathercode;
                 let wIcon = '☀️';
                 if (wCode >= 1 && wCode <= 3) wIcon = '⛅';
@@ -3459,7 +3588,6 @@
                 const wind = cw.windspeed;
                 let windColor = 'text-white';
                 let windAlert = '';
-                // 3m/s以上で風注意のアラートを表示
                 if (wind >= 3) {
                     windColor = 'text-rose-400';
                     windAlert = '<div class="text-[9px] bg-rose-500/80 text-white px-1.5 py-0.5 rounded mt-1.5 font-bold shadow-sm animate-pulse">風強め注意</div>';
@@ -3486,7 +3614,7 @@
             try {
                 const res = await fetch('https://holidays-jp.github.io/api/v1/date.json');
                 nationalHolidays = await res.json();
-                renderCalendar(); // 取得後にカレンダーを再描画して祝日を反映
+                renderCalendar();
             } catch (err) {
                 console.error("祝日データの取得に失敗しました", err);
             }
